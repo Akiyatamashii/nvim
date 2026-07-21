@@ -1,0 +1,47 @@
+return {
+	{
+		"b0o/incline.nvim",
+		event = "VeryLazy",
+
+		dependencies = {
+			"nvim-tree/nvim-web-devicons",
+		},
+
+		opts = function()
+			local devicons = require("nvim-web-devicons")
+
+			return {
+				hide = {
+					cursorline = false,
+				},
+
+				render = function(props)
+					local path = vim.api.nvim_buf_get_name(props.buf)
+					local filename = vim.fn.fnamemodify(path, ":t")
+
+					if filename == "" then
+						filename = "[No Name]"
+					end
+
+					local extension = vim.fn.fnamemodify(filename, ":e")
+					local icon, icon_color = devicons.get_icon_color(filename, extension, {
+						default = true,
+					})
+
+					local modified = vim.bo[props.buf].modified and " ●" or ""
+
+					return {
+						{
+							" " .. icon .. " ",
+							guifg = icon_color,
+						},
+						{
+							filename .. modified .. " ",
+							gui = vim.bo[props.buf].modified and "bold" or nil,
+						},
+					}
+				end,
+			}
+		end,
+	},
+}
