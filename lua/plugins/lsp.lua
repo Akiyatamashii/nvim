@@ -16,6 +16,9 @@ return {
 				-- Lua / Neovim
 				"lua_ls",
 
+				-- Python
+				"pyright",
+
 				-- Rust
 				"rust_analyzer",
 
@@ -82,6 +85,21 @@ return {
 
 						telemetry = {
 							enable = false,
+						},
+					},
+				},
+			})
+
+			--------------------------------------------------
+			-- Python
+			--------------------------------------------------
+			vim.lsp.config("pyright", {
+				settings = {
+					python = {
+						analysis = {
+							autoSearchPaths = true,
+							useLibraryCodeForTypes = true,
+							diagnosticMode = "workspace",
 						},
 					},
 				},
