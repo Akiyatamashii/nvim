@@ -31,7 +31,11 @@ return {
 			},
 
 			-- Mason 安裝完成後，自動 vim.lsp.enable()
-			automatic_enable = true,
+			automatic_enable = {
+				exclude = {
+					"rust_analyzer",
+				},
+			},
 		},
 
 		config = function(_, opts)

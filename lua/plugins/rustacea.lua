@@ -1,40 +1,42 @@
 return {
 	"mrcjkb/rustaceanvim",
-	version = "^6",
-	ft = { "rust" },
 
-	opts = {
-		server = {
-			default_settings = {
-				["rust-analyzer"] = {
-					cargo = {
-						allFeatures = true,
-					},
+	lazy = false,
 
-					check = {
-						command = "clippy",
-					},
+	init = function()
+		vim.g.rustaceanvim = {
+			server = {
+				default_settings = {
+					["rust-analyzer"] = {
+						cargo = {
+							allFeatures = true,
+						},
 
-					procMacro = {
-						enable = true,
-					},
+						check = {
+							command = "clippy",
+						},
 
-					inlayHints = {
-						bindingModeHints = {
+						procMacro = {
 							enable = true,
 						},
 
-						closureReturnTypeHints = {
-							enable = "always",
-						},
+						inlayHints = {
+							bindingModeHints = {
+								enable = true,
+							},
 
-						lifetimeElisionHints = {
-							enable = "skip_trivial",
-							useParameterNames = true,
+							closureReturnTypeHints = {
+								enable = "always",
+							},
+
+							lifetimeElisionHints = {
+								enable = "skip_trivial",
+								useParameterNames = true,
+							},
 						},
 					},
 				},
 			},
-		},
-	},
+		}
+	end,
 }
