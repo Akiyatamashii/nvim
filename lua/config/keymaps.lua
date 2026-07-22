@@ -84,10 +84,10 @@ keymap.set("n", "<C-l>", "<C-w>l", {
 })
 
 keymap.set("n", "<leader>sv", "<C-w>v", {
-	desc = "新增水平分割",
+	desc = "新增垂直分割",
 })
 keymap.set("n", "<leader>sh", "<C-w>s", {
-	desc = "新增垂直分割",
+	desc = "新增水平分割",
 })
 
 ------------------------------------------------------------------
@@ -180,11 +180,11 @@ end, {
 
 local crates = require("crates")
 
-vim.keymap.set("n", "<leader>cu", crates.update_crate, {
+vim.keymap.set("n", "<leader>cc", crates.update_crate, {
 	desc = "更新目前 crate",
 })
 
-vim.keymap.set("n", "<leader>ca", crates.upgrade_all_crates, {
+vim.keymap.set("n", "<leader>cu", crates.upgrade_all_crates, {
 	desc = "更新全部 crates",
 })
 
