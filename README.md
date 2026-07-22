@@ -2,140 +2,109 @@
 
 A personal Neovim configuration built around `lazy.nvim`, `mason.nvim`, `blink.cmp`, and a compact set of UI and workflow plugins.
 
-The goal is simple: fast startup, sensible defaults, and keyboard-first editing with minimal friction.
+The configuration is aimed at fast startup, keyboard-first editing, and a practical Rust, Lua, Python, C/C++, and web development workflow.
 
 ## Features
 
-- `lazy.nvim` bootstrap and plugin management
-- Space as the `<leader>` key
-- Auto-save on `InsertLeave`
-- Built-in LSP setup with Mason integration
-- Rust-focused LSP tuning for `rust-analyzer`
-- `blink.cmp` completion with snippets and LSP support
-- `conform.nvim` format-on-save
-- `telescope.nvim` fuzzy finding
-- `oil.nvim` file explorer
-- `gitsigns.nvim` git hunks and blame helpers
-- `flash.nvim` jump navigation
-- `bufferline.nvim`, `lualine.nvim`, `dropbar.nvim`, `incline.nvim` for a tighter UI
-- `noice.nvim` and `nvim-notify` for command-line and notification UI
-- `which-key.nvim` for leader-key discoverability
-- `catppuccin` Mocha theme with transparency
-- Tree-sitter parsing and highlight support
+- `lazy.nvim` bootstraps and manages plugins; `lazy-lock.json` pins versions
+- Space as the `<leader>` key, with `which-key.nvim` descriptions
+- Relative line numbers, persistent undo, system clipboard integration, and no swap files
+- Automatic save when leaving Insert mode for normal writable files
+- LSP support through `nvim-lspconfig` and Mason
+- Configured LSP servers: `lua_ls`, `pyright`, `rust_analyzer`, `ts_ls`, `svelte`, `html`, `cssls`, `jsonls`, and `clangd`
+- Rust Analyzer configured with all Cargo features, Clippy checks, proc macros, and inlay hints
+- `blink.cmp` completion with LSP, path, buffer, snippets, and `lazydev` sources
+- `conform.nvim` format-on-save and `nvim-lint` diagnostics on write, read, and `InsertLeave`
+- `telescope.nvim`, `oil.nvim`, and `flash.nvim` for finding, browsing, and jumping
+- `gitsigns.nvim` hunk navigation, staging, preview, blame, and diff helpers
+- `bufferline.nvim`, `lualine.nvim`, `dropbar.nvim`, `incline.nvim`, `noice.nvim`, and `nvim-notify` UI enhancements
+- `dashboard-nvim` start screen and optional `cord.nvim` Discord presence
+- Catppuccin Mocha theme, Treesitter highlighting, indent scope, pairs, and surround helpers
+- `crates.nvim` helpers when editing `Cargo.toml`
 
 ## Requirements
 
-- A recent Neovim build with built-in LSP config APIs
+- Neovim 0.11 or newer (the configuration uses the current `vim.lsp.config()` / `vim.lsp.enable()` APIs)
 - `git`
-- Recommended external tools:
-  - `ripgrep` for Telescope grep
-  - `stylua`, `rustfmt`
-  - `prettier` or `prettierd` for web formats
+- A Nerd Font is recommended for plugin icons
+- `ripgrep` for Telescope live grep
 
-Mason installs the configured language servers automatically. Formatting tools are still expected to exist on your system.
+The following external tools are used when available by the configured formatters and linters:
+
+| Language | Formatters | Linters |
+| --- | --- | --- |
+| Lua | `stylua` | `selene` |
+| Rust | `rustfmt` | Rust Analyzer / Clippy |
+| C/C++ | `clang-format` | — |
+| Python | `ruff_format` | `ruff` |
+| JavaScript / TypeScript / Svelte | `prettier` | `eslint_d` |
+| Shell | `shfmt` | `shellcheck` |
+| Markdown | `prettier` | `markdownlint` |
+
+Mason installs the configured LSP servers automatically. Formatters and linters must be installed separately.
 
 ## Installation
 
-1. Put this directory at your Neovim config path.
-   - Windows: `%LOCALAPPDATA%\nvim`
+1. Clone or copy this directory to your Neovim config path:
+   - Windows: `%LOCALAPPDATA%\\nvim`
    - Linux/macOS: `~/.config/nvim`
-2. Start Neovim once so `lazy.nvim` can bootstrap itself.
-3. Run `:Lazy sync` if you want to update or reinstall plugins.
+2. Start Neovim. `lazy.nvim` bootstraps and installs the plugins automatically.
+3. Use `:Mason` to check LSP servers and `:Lazy` to manage plugins.
+4. Run `:Lazy sync` when you want to update or reinstall plugins.
 
 ## Keymaps
 
-`<leader>` is `Space`.
+`<leader>` is `Space`. Most plugin mappings are also discoverable through `which-key.nvim`.
 
-### Core
+### Core and windows
 
-- `<leader>w` save file
-- `<leader>q` quit
-- `<leader>x` save and quit
+- `<leader>w` save; `<leader>q` quit; `<leader>x` save and quit
 - `<Esc>` clear search highlight
-- `u` undo with notification
-- `<C-r>` redo with notification
-
-### Window and buffer
-
+- `u` / `<C-r>` undo / redo with notifications
 - `<C-h>`, `<C-j>`, `<C-k>`, `<C-l>` move between windows
-- `<leader>sv` vertical split
-- `<leader>sh` horizontal split
-- `<C-Left>` previous buffer
-- `<C-Right>` next buffer
-- `<C-Down>` delete current buffer
+- `<leader>sv` / `<leader>sh` vertical / horizontal split
+- `<C-Left>` / `<C-Right>` previous / next buffer; `<C-Down>` delete buffer
+- Visual-mode `J` / `K` move the selected lines down / up
 
-### Telescope
+### Search and navigation
 
-- `<leader>ff` find files
-- `<leader>fg` live grep
-- `<leader>fb` list open buffers
-- `<leader>fr` recent files
-
-### LSP
-
-These mappings are available when an LSP attaches:
-
-- `gd` go to definition
-- `gD` go to declaration
-- `gi` go to implementation
-- `gr` find references
-- `gy` go to type definition
-- `K` hover docs
-- `<C-k>` signature help in insert mode
-- `<leader>rn` rename
-- `<leader>ca` code actions
-- `<leader>lf` format
-- `<leader>lh` toggle inlay hints
-
-### Git
-
-- `]c` next hunk
-- `[c` previous hunk
-- `<leader>hs` stage hunk
-- `<leader>hr` reset hunk
-- `<leader>hp` preview hunk
-- `<leader>hb` blame current line
-- `<leader>hd` diff against Git
-
-### Rust crates
-
-Available in `Cargo.toml` buffers:
-
-- `<leader>cc` update current crate
-- `<leader>cu` upgrade all crates
-- `<leader>cv` show crate versions
-- `<leader>cd` show dependencies
-
-### File explorer and navigation
-
+- `<leader>ff` find files; `<leader>fg` live grep; `<leader>fb` open buffers; `<leader>fr` recent files
 - `-` open the parent directory with Oil
-- `s` Flash jump
-- `S` Flash Treesitter
-- `r` Flash remote target in operator-pending mode
+- `s` Flash jump; `S` Flash Treesitter; `r` Flash remote target in operator-pending mode
 
-## Project Layout
+### LSP and diagnostics
+
+These mappings are available after an LSP attaches:
+
+- `gd`, `gD`, `gi`, `gr`, `gy` definition, declaration, implementation, references, and type definition
+- `K` hover documentation; Insert-mode `<C-k>` signature help
+- `<leader>rn` rename; `<leader>ca` code action; `<leader>lf` LSP format; `<leader>lh` toggle inlay hints
+- `<leader>dd` diagnostic float; `<leader>dl` diagnostic list; `<leader>dn` / `<leader>dp` next / previous diagnostic
+- `<leader>F` format with Conform; `<leader>ll` run the configured linter
+
+### Git and Rust crates
+
+- `]c` / `[c` next / previous Git hunk
+- `<leader>hs` stage; `<leader>hr` reset; `<leader>hp` preview; `<leader>hb` blame; `<leader>hd` diff
+- In `Cargo.toml`: `<leader>cc` update crate; `<leader>cu` upgrade all; `<leader>cv` show versions; `<leader>cd` show dependencies
+
+## Project layout
 
 ```text
 init.lua
 lua/
-  config/
-    options.lua
-    lazy.lua
-    lsp.lua
-    autocmds.lua
-    keymaps.lua
-  plugins/
-    *.lua
-lazy-lock.json
+  config/       editor options, startup, LSP, autocmds, and keymaps
+  plugins/      lazy.nvim plugin specifications
+lazy-lock.json  pinned plugin revisions
 ```
 
 ## Notes
 
-- Files are auto-saved when leaving insert mode, as long as the buffer is a normal writable file.
-- `conform.nvim` formats on save and falls back to LSP formatting when needed.
-- Tree-sitter is installed for the languages listed in `lua/plugins/nvim-treesitter.lua`.
-- `Cargo.toml` editing enables `crates.nvim` helpers automatically.
+- Format-on-save uses Conform and falls back to LSP formatting when no external formatter is available.
+- Rust Analyzer is enabled explicitly; the other Mason-managed servers are enabled automatically after installation.
+- Treesitter parsers are installed on startup for the languages listed in `lua/plugins/nvim-treesitter.lua`.
+- `cord.nvim` is disabled when `NVIM_SERVER=1`.
 
 ## 中文說明
 
-If you prefer Chinese, see [README.zh-TW.md](README.zh-TW.md).
+中文說明請參考 [README.zh-TW.md](README.zh-TW.md)。
