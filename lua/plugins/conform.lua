@@ -1,26 +1,95 @@
 return {
-	{
-		"stevearc/conform.nvim",
+	"stevearc/conform.nvim",
 
-		opts = {
-			formatters_by_ft = {
-				lua = { "stylua" },
-				rust = { "rustfmt" },
+	event = {
+		"BufReadPre",
+		"BufNewFile",
+	},
 
-				javascript = { "prettierd", "prettier" },
-				typescript = { "prettierd", "prettier" },
+	keys = {
+		{
+			"<leader>F",
+			function()
+				require("conform").format({
+					async = true,
+					lsp_format = "fallback",
+				})
+			end,
+			mode = { "n", "v" },
+			desc = "格式化程式碼",
+		},
+	},
 
-				svelte = { "prettierd", "prettier" },
-
-				html = { "prettierd", "prettier" },
-				css = { "prettierd", "prettier" },
-				json = { "prettierd", "prettier" },
+	opts = {
+		formatters_by_ft = {
+			lua = {
+				"stylua",
 			},
 
-			format_on_save = {
-				timeout_ms = 500,
-				lsp_fallback = true,
+			rust = {
+				"rustfmt",
 			},
+
+			c = {
+				"clang-format",
+			},
+
+			cpp = {
+				"clang-format",
+			},
+
+			python = {
+				"ruff_format",
+			},
+
+			javascript = {
+				"prettier",
+			},
+
+			javascriptreact = {
+				"prettier",
+			},
+
+			typescript = {
+				"prettier",
+			},
+
+			typescriptreact = {
+				"prettier",
+			},
+
+			svelte = {
+				"prettier",
+			},
+
+			html = {
+				"prettier",
+			},
+
+			css = {
+				"prettier",
+			},
+
+			json = {
+				"prettier",
+			},
+
+			yaml = {
+				"prettier",
+			},
+
+			markdown = {
+				"prettier",
+			},
+
+			sh = {
+				"shfmt",
+			},
+		},
+
+		format_on_save = {
+			timeout_ms = 1000,
+			lsp_format = "fallback",
 		},
 	},
 }
